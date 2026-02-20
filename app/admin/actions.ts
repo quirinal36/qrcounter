@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
-export async function signInWithGoogle() {
+export async function signInWithKakao() {
   const headersList = await headers()
   const host = headersList.get('host') ?? 'localhost:3000'
   const protocol = host.includes('localhost') ? 'http' : 'https'
@@ -12,7 +12,7 @@ export async function signInWithGoogle() {
 
   const supabase = await createServerSupabaseClient()
   const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
+    provider: 'kakao',
     options: {
       redirectTo: `${origin}/api/auth/callback`,
     },
